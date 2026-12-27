@@ -1,8 +1,10 @@
-# Orbit3D
+# 탐미 3D
+
+> **배포 안내**  아래 v0.1.0은 공통 뼈대 위에 정해진 부품을 조립하는 초안 전용입니다. 그림별로 곡면과 표정, 의상, 뒷모습을 직접 설계하는 정밀 제작과 차이가 있습니다.
 
 **정면 전신 그림 한 장으로 움직이는 3D 캐릭터를 만드세요.** 평소 사용하는 AI를 연결하면 옷과 머리, 얼굴, 장비의 입체 구조를 설계하고 실제 모델을 앞뒤좌우로 돌려 검토합니다.
 
-[Windows용 다운로드](https://github.com/tkdguscjsgk-alt/Orbit3D/releases/latest) · [English](README.md) · [부품 설계 문서](docs/recipe.md)
+[Windows용 다운로드](https://github.com/tkdguscjsgk-alt/Tammi3D/releases/tag/v0.1.0) · [English](README.md) · [부품 설계 문서](docs/recipe.md)
 
 **제작자 @tammi_insta 팔로우** · [인스타그램](https://www.instagram.com/tammi_insta/) · [Threads](https://www.threads.com/@tammi_insta) · [X @tammixxxxx](https://x.com/tammixxxxx)
 
@@ -12,7 +14,7 @@
 
 ## Windows에서 바로 실행하기
 
-1. [최신 버전](https://github.com/tkdguscjsgk-alt/Orbit3D/releases/latest) 아래에서 **Orbit3D-Windows-x64.zip**을 내려받아 폴더 전체의 압축을 풉니다.
+1. [최신 버전](https://github.com/tkdguscjsgk-alt/Tammi3D/releases/tag/v0.1.0) 아래에서 **Orbit3D-Windows-x64.zip**을 내려받아 폴더 전체의 압축을 풉니다.
 2. **Orbit3D.cmd**를 더블클릭하세요. 제작기가 열리면 실습용 모델부터 돌려볼 수 있어요. 브라우저를 사용하는 동안 검은 실행 창은 열어 두세요.
 3. 처음 한 번 사용할 AI를 준비하세요. Codex CLI가 설치돼 있고 로그인되어 있다면 바로 선택할 수 있어요. AI 설정을 바꾸면 제작기를 다시 여세요.
 4. 팔다리가 잘 보이는 정면 전신 그림을 끌어 놓거나 붙여넣고 **3D 만들기**를 누릅니다. PNG·JPG·WebP 한 장을 받습니다. 최대 16 MiB, 2,400만 화소입니다.

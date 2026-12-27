@@ -1,8 +1,10 @@
-# Orbit3D
+# Tammi 3D · 탐미 3D
+
+> **Release note**  v0.1.0 is a quick draft tool. It uses a shared rig and preset shapes. It does not include the per-character surface modeling workflow.
 
 **Turn a single front illustration into a rigged 3D character with your own AI.**
 
-[한국어 안내](README.ko.md) · [Download for Windows](https://github.com/tkdguscjsgk-alt/Orbit3D/releases/latest) · [Modeling guide](docs/recipe.md) · [MIT license](LICENSE)
+[한국어 안내](README.ko.md) · [Download for Windows](https://github.com/tkdguscjsgk-alt/Tammi3D/releases/tag/v0.1.0) · [Modeling guide](docs/recipe.md) · [MIT license](LICENSE)
 
 Created by **@tammi_insta** · Follow on [Instagram](https://www.instagram.com/tammi_insta/) · [Threads](https://www.threads.com/@tammi_insta) · [X @tammixxxxx](https://x.com/tammixxxxx)
 
@@ -30,13 +32,13 @@ We made the input illustration for this test with image generation, then submitt
 
 ## Start
 
-**Windows x64** — Download `Orbit3D-Windows-x64.zip` from [Releases](https://github.com/tkdguscjsgk-alt/Orbit3D/releases/latest), extract it completely and open `Orbit3D.cmd`. Keep the terminal open while using the studio. The app runs on your PC.
+**Windows x64** — Download `Orbit3D-Windows-x64.zip` from [Releases](https://github.com/tkdguscjsgk-alt/Tammi3D/releases/tag/v0.1.0), extract it completely and open `Orbit3D.cmd`. Keep the terminal open while using the studio. The app runs on your PC.
 
 **From source on Windows, macOS or Linux** — Use Python 3.11–3.13, a WebGL 2 browser and Chrome, Edge or Playwright Chromium for still renders.
 
 ```sh
-git clone https://github.com/tkdguscjsgk-alt/Orbit3D.git
-cd Orbit3D
+git clone https://github.com/tkdguscjsgk-alt/Tammi3D.git
+cd Tammi3D
 python -m venv .venv
 # Windows PowerShell
 .venv\Scripts\Activate.ps1
