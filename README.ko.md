@@ -2,7 +2,7 @@
 
 **정면 그림 한 장을 보고 코딩 AI와 함께 캐릭터 전용 3D 모델을 만듭니다.** 그림마다 얼굴의 깊이, 머리카락, 옷과 소품, 손가락, 뼈대를 직접 설계합니다.
 
-[Windows 다운로드](https://github.com/tkdguscjsgk-alt/Tammi3D/releases/latest/download/Tammi3D-Windows-x64.zip) · [피프라 3D 뷰어 다운로드](https://github.com/tkdguscjsgk-alt/Tammi3D/releases/latest/download/Tammi3D-Pipra.html) · [English](README.md)
+[Windows 다운로드](https://github.com/tkdguscjsgk-alt/Tammi3D/releases/latest/download/Tammi3D-Windows-x64.zip) · [포즈 스튜디오](https://github.com/tkdguscjsgk-alt/Tammi3D/releases/latest/download/Tammi3D-Pose.html) · [피프라 3D 뷰어 다운로드](https://github.com/tkdguscjsgk-alt/Tammi3D/releases/latest/download/Tammi3D-Pipra.html) · [English](README.md)
 
 ![왼쪽은 원화, 오른쪽은 실제 모델로 재생한 손 인사와 360도 회전](examples/showcase.webp)
 
@@ -17,6 +17,10 @@
 3. **Codex CLI**를 이미 쓰고 있다면 **Codex 창에서 시작**을 누릅니다. 터미널에서 자신의 계정으로 로그인하고 요청 내용을 검토하세요. **Claude Code 등 다른 코딩 AI**는 화면에 나온 프로젝트 폴더를 열고 복사한 요청문을 붙여 넣으세요.
 4. AI가 원화와 실제 렌더 이미지를 보고 코드를 편집하고 실행할 수 있어야 합니다. 실행 권한을 요청할 때는 생성된 코드를 확인하세요. AI가 모델을 만들고 검토하는 동안 터미널을 열어 둡니다.
 5. 최종 내보내기가 끝나면 제작기에 같은 모델이 표시됩니다. **최근 작업**에서도 다시 열 수 있어요. 앞뒤좌우, 윙크와 손 인사를 보고 GLB, VRM, 독립 HTML 뷰어, 네 방향 PNG와 모델링 소스 ZIP을 저장하세요. Blender 편집본은 Blender가 설치되어 있어야 합니다.
+
+### 포즈 스튜디오
+
+**내보내기 → 포즈 스튜디오**에서 받은 HTML을 브라우저로 여세요. 원화와 같은 GLB를 담은 파일입니다. V 키로 원화와 모델을 오가고, 얼굴 표정과 고개, 팔 각도를 바꾸거나 뼈대와 와이어프레임을 확인할 수 있습니다. 카메라 버튼으로 포즈를 PNG로 저장합니다.
 
 ## 정밀 제작 과정
 

@@ -142,7 +142,7 @@ class Handler(BaseHTTPRequestHandler):
         mime=types.get(p.suffix) or mimetypes.guess_type(p.name)[0] or "application/octet-stream"
         if mime.startswith("text/"):
             mime += "; charset=utf-8"
-        self.send(200,mime,p.stat().st_size,p.name if p.name in {"viewer.html","design.zip"} else None)
+        self.send(200,mime,p.stat().st_size,p.name if p.name in {"viewer.html","pose.html","design.zip"} else None)
         try:
             with p.open("rb") as f:
                 shutil.copyfileobj(f,self.wfile)

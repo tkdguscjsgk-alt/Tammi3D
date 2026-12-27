@@ -4,6 +4,8 @@ The HTTP server only prepares requests, opens an interactive coding-agent client
 on request and reads finished files. It never imports user-authored Python.
 """
 from datetime import datetime, timezone
+import base64
+import html
 import importlib.util
 import json
 import os
@@ -117,6 +119,31 @@ def archive(src, folder):
         z.write(folder/'source.png','source.png')
 
 
+def pose_studio(folder,job,meshes,source_size):
+    """Embed the very same GLB and drawing in the offline posing workspace."""
+    length=float(job['metres_per_pixel'])
+    floor=float(job['floor'])
+    top=min(float(m[0][:,1].min()) for m in meshes.values())
+    x0=min(float(m[0][:,0].min()) for m in meshes.values())
+    x1=max(float(m[0][:,0].max()) for m in meshes.values())
+    h=max(.01,(floor-top)*length)
+    face_y=float(weave.B['head']['a'][1])
+    face=max(.1,min(h,(floor-(.69*face_y+.31*top))*length))
+    name=str(job["name"])[:48]
+    w,ph=source_size
+    meta=dict(name=name,w=w,h=ph,start3d=True,height=h,fit=(x1-x0)*length*1.21,
+              zoom=2.22,faceWidth=h*.47,face=face)
+    text=(ROOT/'tammi3d'/'pose.html').read_text('utf8')
+    for tag,value in [('DATA',json.dumps(meta,ensure_ascii=True).replace('<',r'\u003c')),
+                     ('CAPTION','탐미 3D · 정밀 모델'),('BRAND',html.escape(name)),
+                     ('DISPLAY',html.escape(name))]:
+        text=text.replace('@@'+tag+'@@',value)
+    for tag,filename in [('FRAMES','source.png'),('GLB','character.glb')]:
+        encoded=base64.b64encode((folder/filename).read_bytes()).decode('ascii')
+        text=text.replace('::'+tag+'::',json.dumps(encoded) if tag=='FRAMES' else encoded)
+    (folder/'pose.html').write_text(text,'utf8',newline='\n')
+
+
 def sculpt(src,folder):
     # Called by an explicit, trusted local CLI build or the bundled example only.
     # Prepend the chosen directory for sibling imports and discard them after.
@@ -133,7 +160,8 @@ def sculpt(src,folder):
         spec.loader.exec_module(model)
         weave.begin()
         with Image.open(folder/'source.png') as im:
-            job=model.sculpt(*im.size)
+            source_size=im.size
+            job=model.sculpt(*source_size)
         meshes=weave.flush()
         if not meshes or not weave.B or next(iter(weave.B))!='root':
             raise ValueError('Build visible meshes and a root-first skeleton.')
@@ -148,6 +176,7 @@ def sculpt(src,folder):
         write(meshes,folder/'character.glb',animate=job.get('motion',wave),art=textures,
               floor=job['floor'],scale=job['metres_per_pixel'],name=label,line=job['line'])
         render.statistics(folder/'character.glb')
+        pose_studio(folder,job,meshes,source_size)
         return label
     finally:
         sys.path.pop(0)
@@ -180,7 +209,7 @@ def build(folder, *, preview=False, blend=False, sample=False):
         else:
             render.capture(tmp,inspect=True)
         if preview:
-            for f in ['four.png','inspect.png','viewer.html','character.glb']:
+            for f in ['four.png','inspect.png','viewer.html','pose.html','character.glb']:
                 (folder/'preview').mkdir(exist_ok=True)
                 os.replace(tmp/f,folder/'preview'/f)
             print('Check the actual PNGs and viewer under',folder/'preview')

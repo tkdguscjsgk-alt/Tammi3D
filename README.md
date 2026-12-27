@@ -20,6 +20,10 @@
 
 Hidden surfaces are inferred. The agent may need corrections and more than one pass. Character likeness, completion time and cost depend on your drawing and coding assistant. The studio cannot turn a chat-only API into an interactive coding agent.
 
+### Pose Studio
+
+Choose **Export → Pose Studio** on custom models. Open the downloaded HTML locally, press V to switch between the input and the rig, adjust expressions, head and arms, and inspect the wireframe or skeleton. The camera button saves your pose as a PNG. [Download Pipra in Pose Studio](https://github.com/tkdguscjsgk-alt/Tammi3D/releases/latest/download/Tammi3D-Pose.html) with Korean controls. The simpler turntable remains available separately.
+
 ## Install from source
 
 Use Python 3.11–3.13, Chrome or Edge, and a WebGL 2 browser. Optional Blender export requires a local Blender installation. Set `TAMMI3D_BLENDER` to its executable if detection fails.

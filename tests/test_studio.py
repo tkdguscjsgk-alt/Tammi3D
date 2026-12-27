@@ -36,6 +36,9 @@ class Geometry(unittest.TestCase):
             self.assertIn("blinkLeft",v["extensions"]["VRMC_vrm"]["expressions"]["preset"])
             self.assertTrue(all((folder/f).is_file() for k,f in pipeline.FILES.items() if k not in ("blend","recipe")))
             self.assertEqual(info["sourceKind"],"image")
+            import base64
+            embedded=(folder/"pose.html").read_text("utf8").split('id="source" type="application/octet-stream">')[1].split('</script>')[0]
+            self.assertEqual(base64.b64decode(embedded), (folder/"character.glb").read_bytes())
 
     def test_reject_non_geometry(self):
         with tempfile.TemporaryDirectory() as wd:

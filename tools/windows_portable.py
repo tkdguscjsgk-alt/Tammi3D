@@ -40,7 +40,7 @@ examples/pipra/model.py examples/pipra/portrait.py examples/pipra-four.png examp
 skills/tammi3d/agents/openai.yaml examples/sprout.png examples/sprout.json
 examples/courier.json examples/README.md
 tammi3d/__init__.py tammi3d/__main__.py tammi3d/blender_export.py tammi3d/design.py
-tammi3d/pipeline.py tammi3d/providers.py tammi3d/render.py tammi3d/server.py tammi3d/turntable.html
+tammi3d/pipeline.py tammi3d/providers.py tammi3d/render.py tammi3d/server.py tammi3d/turntable.html tammi3d/pose.html
 tammi3d/sculpt/__init__.py tammi3d/sculpt/body.py tammi3d/sculpt/face.py tammi3d/sculpt/glb.py
 tammi3d/sculpt/guide.py tammi3d/sculpt/mesh.py tammi3d/sculpt/motion.py
 tammi3d/vendor/three.js tammi3d/vendor/three.LICENSE.txt

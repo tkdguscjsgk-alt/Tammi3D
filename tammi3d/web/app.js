@@ -38,6 +38,7 @@ const strings = {
   codexNote: ['Alternatively, review this command and run it in PowerShell on Windows or a terminal on macOS/Linux to start Codex. Check permission requests there.', '대신 이 명령을 확인하고 Windows PowerShell 또는 macOS·Linux 터미널에 붙여 넣어 Codex를 시작해도 됩니다. 권한 요청은 터미널에서 확인하세요.'],
   copyCommand: ['Copy command', '명령 복사'],
   commandCopied: ['Copied for your terminal.', '터미널에 붙여 넣으세요.'],
+  poseStudio: ['Pose Studio · Korean controls', '포즈 스튜디오'],
   designFiles: ['Modeling source', '모델링 소스'],
   pick: ['Drop, paste or choose a picture', '그림 놓기, 붙여넣기 또는 선택'],
   formats: ['PNG, JPG, WebP  ·  16 MB', 'PNG, JPG, WebP  ·  16 MB'],
@@ -774,7 +775,7 @@ $('download').onclick = () => {
     'The source ZIP contains the drawing. Models and viewers may also embed it as a texture. Check before sharing.');
   for (const [key, label, type] of [
     ['glb','glb','GLB'], ['vrm','vrm','VRM'], ['blend','project','BLEND'],
-    ['design','designFiles','ZIP'], ['four','four','PNG'], ['html','html','HTML'], ['recipe','recipe','JSON'], ['source','source','']
+    ['pose','poseStudio','HTML'], ['design','designFiles','ZIP'], ['four','four','PNG'], ['html','html','HTML'], ['recipe','recipe','JSON'], ['source','source','']
   ]) {
     if (!current.files[key]) continue;
     const url = localURL(current.files[key]);

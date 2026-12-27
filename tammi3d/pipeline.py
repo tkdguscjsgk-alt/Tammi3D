@@ -12,7 +12,7 @@ from .vrm import save_avatar
 
 EXAMPLES = Path(__file__).resolve().parent.parent/"examples"
 FILES = {"glb":"character.glb", "source":"source.png", "four":"four.png", "html":"viewer.html",
-         "design":"design.zip","recipe":"recipe.json", "vrm":"character.vrm", "blend":"character.blend"}
+         "pose":"pose.html","design":"design.zip","recipe":"recipe.json", "vrm":"character.vrm", "blend":"character.blend"}
 MAX_FILE = 16*1024*1024
 MODEL_ERRORS = (TypeError, ValueError, KeyError, IndexError, OverflowError, ArithmeticError,
                 AttributeError, RecursionError, AssertionError)
