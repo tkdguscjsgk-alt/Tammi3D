@@ -1,0 +1,4 @@
+interface:
+  display_name: "Orbit3D"
+  short_description: "Model a drawing as a rigged, four-view 3D character"
+  default_prompt: "Use $orbit3d to build a poseable 3D character from this front illustration and inspect all four views."
