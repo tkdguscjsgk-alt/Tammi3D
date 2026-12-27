@@ -9,6 +9,6 @@ const {rolldown} = await import(pathToFileURL(path.join(deps,'rolldown/dist/inde
 const version = JSON.parse(read('three/package.json')).version;
 if(version !== '0.187.0') throw Error('Expected three@0.187.0');
 const bundle = await rolldown({input:path.join(repo,'tools/three.mjs'),resolve:{modules:[deps]}});
-await bundle.write({file:path.join(repo,'orbit/vendor/three.js'),format:'esm',minify:true,banner:'/*! three.js r187 | MIT | see three.LICENSE.txt */'});
+await bundle.write({file:path.join(repo,'tammi3d/vendor/three.js'),format:'esm',minify:true,banner:'/*! three.js r187 | MIT | see three.LICENSE.txt */'});
 await bundle.close();
-fs.writeFileSync(path.join(repo,'orbit/vendor/three.LICENSE.txt'), read('three/LICENSE'));
+fs.writeFileSync(path.join(repo,'tammi3d/vendor/three.LICENSE.txt'), read('three/LICENSE'));

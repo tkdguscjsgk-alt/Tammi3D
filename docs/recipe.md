@@ -1,4 +1,6 @@
-# Authoring an Orbit3D character
+# Quick draft · Optional JSON format
+
+For the custom workflow used to make Pipra see [the surface workshop](atelier.md).
 
 A recipe is a JSON description of one specific character. The renderer uses a shared rig and a parametric body, then constructs every custom lock of hair, seam, badge and rear closure from the supplied geometry. The [sky courier](../examples/courier.json) is a complete worked example. Start by measuring the new drawing. The example's proportions and equipment belong only to that character.
 
@@ -63,7 +65,7 @@ Each item in `parts` is `[shape, bone, color, parameters, options]`. Omit the fi
 | oval | `[x, y, z, radiusX, radiusY, radiusZ]` | Eyewear, ears, badges and sculpted pads |
 | pipe | Rows of `[x, y, z, radius]` following the path | Laces, straps, braids, raised seams |
 
-Use 2–64 rows per loft or sweep and 1–220 custom parts. Avoid repeated positions in a sweep. For a closed loop, let only the final point coincide with the first. A tip radius of 0.1 creates a fine taper.
+Use 2–64 rows per loft or sweep and 1–360 custom parts. Avoid repeated positions in a sweep. For a closed loop, let only the final point coincide with the first. A tip radius of 0.1 creates a fine taper.
 
 | Option | Meaning |
 | --- | --- |

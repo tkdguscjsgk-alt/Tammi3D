@@ -8,8 +8,8 @@ import unittest
 import urllib.request
 import urllib.error
 from unittest.mock import patch
-from orbit import design, pipeline, providers, render, server
-from orbit.sculpt import build
+from tammi3d import design, pipeline, providers, render, server
+from tammi3d.sculpt import build
 
 DRAWING = pipeline.EXAMPLES / "sprout.png"
 RECIPE = json.loads((pipeline.EXAMPLES/"sprout.json").read_text("utf8"))
@@ -34,8 +34,8 @@ class Geometry(unittest.TestCase):
             self.assertNotIn("animations",v)
             self.assertGreater(len(g["animations"][0]["channels"]),4)
             self.assertIn("blinkLeft",v["extensions"]["VRMC_vrm"]["expressions"]["preset"])
-            self.assertTrue(all((folder/f).is_file() for k,f in pipeline.FILES.items() if k!="blend"))
-            self.assertEqual(info["sourceKind"],"render")
+            self.assertTrue(all((folder/f).is_file() for k,f in pipeline.FILES.items() if k not in ("blend","recipe")))
+            self.assertEqual(info["sourceKind"],"image")
 
     def test_reject_non_geometry(self):
         with tempfile.TemporaryDirectory() as wd:
@@ -61,7 +61,7 @@ class Geometry(unittest.TestCase):
             return json.dumps(RECIPE) if len(images)==1 else '{"palette":{"hair":"79577e"}}'
         def preview(folder):
             render.view(folder)
-            (folder/"four.png").write_bytes((pipeline.EXAMPLES/"sprout-four.png").read_bytes())
+            (folder/"four.png").write_bytes((pipeline.EXAMPLES/"pipra-four.png").read_bytes())
         with tempfile.TemporaryDirectory() as wd, patch.object(render,"capture",preview):
             folder=Path(wd)/"fixture"
             result=pipeline.run(folder,DRAWING.read_bytes(),"stub",ask=respond)
@@ -76,6 +76,41 @@ class Geometry(unittest.TestCase):
             with self.assertRaises(ValueError):
                 pipeline.run(folder,DRAWING.read_bytes(),"stub",review=False,ask=lambda *a:"bad")
             self.assertFalse(folder.exists())
+
+
+class Workshop(unittest.TestCase):
+    def test_prepare_without_submitting_or_executing(self):
+        from tammi3d.atelier import project
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as wd, patch.object(project.subprocess, "Popen") as proc:
+            folder=Path(wd)/"0192cfd012345678"
+            status=project.prepare(folder,DRAWING.read_bytes())
+            self.assertEqual(status["stage"],"prepared")
+            self.assertTrue((folder/"reference"/"weave.py").is_file())
+            self.assertTrue((folder/"AGENTS.md").is_file())
+            self.assertEqual(list((folder/"design").iterdir()),[])
+            with Image.open(folder/"source.png") as im:
+                self.assertEqual(im.size,(1024,1536))
+            with self.assertRaisesRegex(ValueError,"author design"):
+                project.build(folder)
+            proc.assert_not_called()
+            self.assertFalse((folder/"result.json").exists())
+
+    def test_saving_project_cannot_execute_design(self):
+        from tammi3d.atelier import project
+        with tempfile.TemporaryDirectory() as wd, patch.object(pipeline,"demo",return_value={}):
+            mgr=server.Projects(wd)
+            folder=Path(wd)/"937da834da23dd81"
+            project.prepare(folder,DRAWING.read_bytes())
+            (folder/"design"/"model.py").write_text("raise RuntimeError('do not import')",encoding="utf8")
+            self.assertEqual(mgr.history()[0]["stage"],"prepared")
+            (folder/"project.json").write_text("{",encoding="utf8")
+            self.assertEqual(mgr.history(),[])
+
+    def test_do_not_forward_credentials_when_provider_changes(self):
+        with patch.dict("os.environ",{"ORBIT_API_KEY":"old-value",
+            "TAMMI3D_BASE_URL":"https://example.invalid/v1"},clear=True):
+            self.assertIsNone(providers.setting("API_KEY"))
 
 
 class Interfaces(unittest.TestCase):
@@ -98,7 +133,7 @@ class Interfaces(unittest.TestCase):
                 try:
                     url="http://"+host.authority
                     with urllib.request.urlopen(url) as r:
-                        self.assertIn(b"<title>Orbit 3D",r.read(1024))
+                        self.assertIn(b"<title>Tammi 3D",r.read(1024))
                     for route,headers,data in [
                         ("/api/jobs",{},b"{}"),
                         ("/api/config",{"Origin":"https://example.invalid"},None),

@@ -1,44 +1,40 @@
 # 탐미 3D
 
-> **배포 안내**  아래 v0.1.0은 공통 뼈대 위에 정해진 부품을 조립하는 초안 전용입니다. 그림별로 곡면과 표정, 의상, 뒷모습을 직접 설계하는 정밀 제작과 차이가 있습니다.
+**정면 그림 한 장을 보고 코딩 AI와 함께 캐릭터 전용 3D 모델을 만듭니다.** 그림마다 얼굴의 깊이, 머리카락, 옷과 소품, 손가락, 뼈대를 직접 설계합니다.
 
-**정면 전신 그림 한 장으로 움직이는 3D 캐릭터를 만드세요.** 평소 사용하는 AI를 연결하면 옷과 머리, 얼굴, 장비의 입체 구조를 설계하고 실제 모델을 앞뒤좌우로 돌려 검토합니다.
+[Windows 다운로드](https://github.com/tkdguscjsgk-alt/Tammi3D/releases/latest/download/Tammi3D-Windows-x64.zip) · [피프라 3D 뷰어 다운로드](https://github.com/tkdguscjsgk-alt/Tammi3D/releases/latest/download/Tammi3D-Pipra.html) · [English](README.md)
 
-[Windows용 다운로드](https://github.com/tkdguscjsgk-alt/Tammi3D/releases/tag/v0.1.0) · [English](README.md) · [부품 설계 문서](docs/recipe.md)
+![왼쪽은 원화, 오른쪽은 실제 모델로 재생한 손 인사와 360도 회전](examples/showcase.webp)
 
-**제작자 @tammi_insta 팔로우** · [인스타그램](https://www.instagram.com/tammi_insta/) · [Threads](https://www.threads.com/@tammi_insta) · [X @tammixxxxx](https://x.com/tammixxxxx)
+왼쪽은 공개용으로 새로 생성한 원화입니다. 오른쪽은 이 그림에 맞춰 코딩 AI로 곡면을 설계하고 여러 번 돌려 보며 수정한 피프라입니다. [원화](examples/sprout.png) · [전용 모델링 소스](examples/pipra) · [사선·표정·손 인사](examples/pipra-inspect.png)
 
-![정면 그림 한 장에서 Codex로 생성한 캐릭터의 네 방향](examples/sprout-four.png)
+![같은 GLB를 같은 배율로 돌린 앞뒤좌우](examples/pipra-four.png)
 
-[공개용 입력 그림](examples/sprout.png) 한 장을 Codex CLI에 넣어 만들었습니다. AI가 네 방향 렌더를 확인하고 부품을 수정한 결과입니다. 별도로 제작기에 들어 있는 [우편배달부 예시](examples/courier-four.png)는 사람이 편집할 수 있는 부품 명세를 직접 작성해 만든 모델입니다.
+## 처음 시작하기
 
-## Windows에서 바로 실행하기
+1. Windows x64용 ZIP 전체를 압축 해제하고 **Tammi3D.cmd**를 실행합니다. 내장 Python과 예제가 들어 있어요. 창을 열어 둔 채 Chrome이나 Edge에서 피프라를 먼저 돌려 보세요.
+2. **정밀 모델링**에서 정면 전신 그림 한 장을 넣고 작업 폴더를 만듭니다. PNG·JPG·WebP, 최대 16 MiB와 2,400만 화소를 지원합니다. 이 단계는 로컬에서 원화와 도구를 준비합니다.
+3. **Codex CLI**를 이미 쓰고 있다면 **Codex 창에서 시작**을 누릅니다. 터미널에서 자신의 계정으로 로그인하고 요청 내용을 검토하세요. **Claude Code 등 다른 코딩 AI**는 화면에 나온 프로젝트 폴더를 열고 복사한 요청문을 붙여 넣으세요.
+4. AI가 원화와 실제 렌더 이미지를 보고 코드를 편집하고 실행할 수 있어야 합니다. 실행 권한을 요청할 때는 생성된 코드를 확인하세요. AI가 모델을 만들고 검토하는 동안 터미널을 열어 둡니다.
+5. 최종 내보내기가 끝나면 제작기에 같은 모델이 표시됩니다. **최근 작업**에서도 다시 열 수 있어요. 앞뒤좌우, 윙크와 손 인사를 보고 GLB, VRM, 독립 HTML 뷰어, 네 방향 PNG와 모델링 소스 ZIP을 저장하세요. Blender 편집본은 Blender가 설치되어 있어야 합니다.
 
-1. [최신 버전](https://github.com/tkdguscjsgk-alt/Tammi3D/releases/tag/v0.1.0) 아래에서 **Orbit3D-Windows-x64.zip**을 내려받아 폴더 전체의 압축을 풉니다.
-2. **Orbit3D.cmd**를 더블클릭하세요. 제작기가 열리면 실습용 모델부터 돌려볼 수 있어요. 브라우저를 사용하는 동안 검은 실행 창은 열어 두세요.
-3. 처음 한 번 사용할 AI를 준비하세요. Codex CLI가 설치돼 있고 로그인되어 있다면 바로 선택할 수 있어요. AI 설정을 바꾸면 제작기를 다시 여세요.
-4. 팔다리가 잘 보이는 정면 전신 그림을 끌어 놓거나 붙여넣고 **3D 만들기**를 누릅니다. PNG·JPG·WebP 한 장을 받습니다. 최대 16 MiB, 2,400만 화소입니다.
-5. **네 방향**과 **손 인사**를 확인하세요. **내보내기**에서 모델과 네 방향 이미지, 독립 실행 HTML 뷰어, 편집용 JSON을 내려받을 수 있습니다.
+## 정밀 제작 과정
 
-WebGL 2를 지원하는 브라우저가 필요합니다. Chrome이나 Edge가 있어야 네 방향 렌더와 자동 검토가 원활합니다. 편집용 .blend 파일은 Blender를 별도로 설치한 경우 제작 옵션에서 선택하세요. 기본 GLB에도 뼈대와 인사 동작이 있습니다. VRM은 T자 자세이며 개인 사용 기준의 메타데이터를 담습니다. 권리와 용도에 맞게 확인하세요.
+AI는 원화의 픽셀 위치를 재고 `design/`에 전용 파이썬 모듈을 작성합니다. 예를 들어 피프라의 눈은 얼굴 곡률을 따라가며, 눈을 감으면 홍채가 피부 뒤로 들어가고 속눈썹이 남습니다. 모자 안감과 뒤쪽 꽃잎, 어깨를 감아 가방으로 이어지는 끈에도 실제 두께가 있습니다. 원화에 보이지 않는 뒷모습과 깊이는 추정합니다.
 
-## 각자 쓰는 AI 연결
+`.\build.cmd --preview`로 네 방향과 사선, 눈 감기, 손 인사를 렌더합니다. AI가 직접 이미지를 열어 문제를 확인하고 고친 뒤 `.\build.cmd`로 내보냅니다. 폴더를 옮겼다면 새 설치 위치에서 `.runtime\python.exe -m tammi3d finish "작업 폴더"`를 실행할 수 있습니다. 신뢰하는 소스만 실행하세요.
 
-| 사용할 AI | 준비 방법 |
-|---|---|
-| [Codex CLI](https://developers.openai.com/codex/cli/) | 최신 CLI를 설치하고 터미널에서 `codex login`으로 로그인합니다. |
-| [Claude Code](https://code.claude.com/docs/en/cli-reference) | `claude`가 터미널에서 동작하고 로그인되어 있어야 합니다. |
-| Gemini API | 실행 환경의 `GEMINI_API_KEY`에 본인 키를 설정합니다. 계정에서 사용할 수 있는 이미지 입력 모델을 선택하세요. |
-| OpenAI API | `OPENAI_API_KEY`를 설정합니다. API는 별도 과금될 수 있습니다. |
-| 로컬 Ollama | 로컬에서 서버를 실행하고 이미지를 볼 수 있는 모델을 설치한 뒤 모델 이름을 확인합니다. |
-| OpenAI 호환 서비스 | `ORBIT_BASE_URL`에 /v1을 포함한 주소, `ORBIT_CUSTOM_MODEL`에 모델 이름을 설정합니다. 필요할 때 `ORBIT_API_KEY`도 설정합니다. |
+[작동 원리와 함수 안내](docs/atelier.md) · [AI 작업 지침](skills/tammi3d/SKILL.md) · [예제 재현](examples/README.md) · [소스 설치](README.md#install-from-source)
 
-클라우드 AI를 사용하면 선택한 서비스로 작업용 이미지와 설명을 보냅니다. 검토 옵션을 켜면 원화와 네 방향 결과를 한 번 더 보내거나 첫 설계의 오류를 수정합니다. 각 서비스의 요금과 사용량 한도가 적용됩니다. 공개된 소스나 웹 화면에 API 키를 입력하지 마세요. **원화와 결과물이 GitHub나 제작자에게 자동 전송되지는 않습니다.**
+## 빠른 초안과 차이
 
-작업은 `orbit-output` 폴더에 저장됩니다. 입력 원본은 변경하지 않으며, 작업용 사본은 긴 변 최대 1,500픽셀로 정리합니다. 완성한 모델은 폴더를 그대로 유지하면 **최근 작업**에서 다시 열 수 있습니다.
+**빠른 초안**은 공통 뼈대와 제한된 형상을 쓰던 초기 버전의 선택 기능입니다. 이미지 입력이 가능한 Codex CLI, Claude Code, Gemini API, OpenAI API, 로컬 Ollama, OpenAI 호환 API를 지원합니다. [연결 설정](README.md#optional-quick-draft)과 [JSON 안내](docs/recipe.md)를 참고하세요. 위 피프라는 정밀 제작 결과입니다. 다른 그림의 완성도와 소요 시간은 사용하는 AI와 검수 횟수에 따라 달라집니다.
 
-## 잘 나오는 그림
+## 파일과 권리
 
-정면을 보는 사람형 일러스트에 맞춰 만들었습니다. 모자 끝부터 발바닥까지 보이고 손과 몸 사이에 틈이 있는 그림을 권장합니다. 보이지 않는 뒷면과 옆모습은 AI가 추정해 설계합니다. 얼굴 인상과 비율이 달라지거나 옷과 소품이 겹칠 수 있어요. 필요하면 JSON을 고친 뒤 AI를 다시 호출하지 않고 재조립할 수 있습니다.
+- 작업은 기본적으로 `tammi3d-output`에 남습니다. 이전 버전을 쓰고 있었다면 기존 작업 폴더를 보존하세요.
+- 외부 AI를 사용하면 원화와 필요한 자료가 그 서비스로 전송될 수 있고 계정별 요금과 한도가 적용됩니다. 제작기는 사용자 파일을 GitHub나 제작자에게 자동으로 보내지 않습니다.
+- 소스 ZIP에는 작업용 원화가 들어갑니다. 모델이나 뷰어에도 원화가 텍스처로 내장될 수 있어요. 공유 전에 확인하세요. VRM은 기본적으로 개인 사용 메타데이터를 포함합니다.
+- 제작기 코드는 [MIT](LICENSE)로 공개합니다. 입력 그림과 타인 저작물의 권리는 각 소유자에게 있습니다. [Three.js 고지](tammi3d/vendor/three.LICENSE.txt)
 
-[소스 설치와 명령어](README.md#start) · [AI 스킬](skills/orbit3d/SKILL.md) · [제작기 MIT 라이선스](LICENSE) · [Three.js 고지](orbit/vendor/three.LICENSE.txt)
+**제작자 @tammi_insta 팔로우** · [Instagram](https://www.instagram.com/tammi_insta/) · [Threads](https://www.threads.com/@tammi_insta) · [X @tammixxxxx](https://x.com/tammixxxxx)

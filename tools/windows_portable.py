@@ -34,24 +34,27 @@ PINS = {
 # Deliberate allowlist. Do not glob the working tree or any output directories.
 FILES = """
 LICENSE README.md README.ko.md requirements.txt docs/portable.md docs/recipe.md
-examples/sprout.png examples/sprout-four.png examples/sprout.json
-examples/courier-source.png examples/courier-four.png examples/courier.json examples/README.md
-orbit/__init__.py orbit/__main__.py orbit/blender_export.py orbit/design.py
-orbit/pipeline.py orbit/providers.py orbit/render.py orbit/server.py orbit/turntable.html
-orbit/sculpt/__init__.py orbit/sculpt/body.py orbit/sculpt/face.py orbit/sculpt/glb.py
-orbit/sculpt/guide.py orbit/sculpt/mesh.py orbit/sculpt/motion.py
-orbit/vendor/three.js orbit/vendor/three.LICENSE.txt
-orbit/vrm/__init__.py orbit/vrm/binary.py orbit/vrm/convert.py orbit/vrm/rig.py
-orbit/vrm/roles.json orbit/web/app.js orbit/web/index.html orbit/web/style.css
+tammi3d/atelier/__init__.py tammi3d/atelier/project.py tammi3d/atelier/publish.py tammi3d/atelier/weave.py
+examples/pipra/arms.py examples/pipra/crown.py examples/pipra/outfit.py
+examples/pipra/model.py examples/pipra/portrait.py examples/pipra-four.png examples/pipra-inspect.png examples/showcase.webp docs/atelier.md
+skills/tammi3d/agents/openai.yaml examples/sprout.png examples/sprout.json
+examples/courier.json examples/README.md
+tammi3d/__init__.py tammi3d/__main__.py tammi3d/blender_export.py tammi3d/design.py
+tammi3d/pipeline.py tammi3d/providers.py tammi3d/render.py tammi3d/server.py tammi3d/turntable.html
+tammi3d/sculpt/__init__.py tammi3d/sculpt/body.py tammi3d/sculpt/face.py tammi3d/sculpt/glb.py
+tammi3d/sculpt/guide.py tammi3d/sculpt/mesh.py tammi3d/sculpt/motion.py
+tammi3d/vendor/three.js tammi3d/vendor/three.LICENSE.txt
+tammi3d/vrm/__init__.py tammi3d/vrm/binary.py tammi3d/vrm/convert.py tammi3d/vrm/rig.py
+tammi3d/vrm/roles.json tammi3d/web/app.js tammi3d/web/index.html tammi3d/web/style.css
 """.split()
 
 LAUNCHER = r"""@echo off
 setlocal
 cd /d "%~dp0" || exit /b 1
-title Orbit3D
-echo Starting Orbit3D in your browser. Keep this window open while working.
+title Tammi 3D
+echo Starting Tammi 3D in your browser. Keep this window open while working.
 echo To stop the studio, press Ctrl+C or close this window.
-".runtime\python.exe" -B -X utf8 -m orbit studio
+".runtime\python.exe" -B -X utf8 -m tammi3d studio
 if errorlevel 1 pause
 """
 
@@ -115,7 +118,7 @@ def package(out, cache):
     if out.suffix.lower() != ".zip":
         raise SystemExit("--out must be a .zip")
     out.parent.mkdir(parents=True, exist_ok=True)
-    sources = FILES + ["skills/orbit3d/SKILL.md"]
+    sources = FILES + ["skills/tammi3d/SKILL.md"]
     for filename in sources:
         p = ROOT / filename
         if p.is_symlink() or not p.is_file() or not p.resolve().is_relative_to(ROOT):
@@ -127,10 +130,10 @@ def package(out, cache):
         archive = stage / "package.zip"
         with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED, compresslevel=4) as z:
             def add(name, data):
-                meta = zipfile.ZipInfo("Orbit3D/" + name, (2026, 1, 1, 0, 0, 0))
+                meta = zipfile.ZipInfo("Tammi3D/" + name, (2026, 1, 1, 0, 0, 0))
                 meta.create_system = 0
                 z.writestr(meta, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=4)
-            add("Orbit3D.cmd", LAUNCHER.replace("\n", "\r\n").encode("ascii"))
+            add("Tammi3D.cmd", LAUNCHER.replace("\n", "\r\n").encode("ascii"))
             for filename in sources:
                 add(filename, (ROOT / filename).read_bytes())
             for p in sorted(binaries.rglob("*")):

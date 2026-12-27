@@ -23,12 +23,13 @@ __pycache__/
 *.png
 *.jpg
 *.webp
-!examples/courier-four.png
-!examples/courier-source.png
 !examples/sprout.png
-!examples/sprout-four.png
 !docs/studio.png
+!examples/pipra-four.png
+!examples/pipra-inspect.png
+!examples/showcase.webp
 orbit-output/
+tammi3d-output/
 artifacts/
 node_modules/
 build/
